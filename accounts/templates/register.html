@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>注册</h2>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td><label>用户名：</label></td>
+                <td>
+                    <input type="text" name="username" value="{{ form.username.value|default:'' }}" maxlength="20" required>
+                    <span style="color: gray; font-size: 14px;">（3-20个字符）</span>
+                    {% if form.username.errors %}
+                        <div>{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td><label>邮箱：</label></td>
+                <td>
+                    <input type="email" name="email" required>
+                    <span style="color: gray; font-size: 14px;">（必须是有效的邮箱格式）</span>
+                    {% if form.email.errors %}
+                        <div>{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td><label>密码：</label></td>
+                <td>
+                    <input type="password" name="password" minlength="8" required>
+                    <span style="color: gray; font-size: 14px;">（至少8位）</span>
+                    {% if form.password.errors %}
+                        <div>{{ form.password.errors.0 }}</div>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td><label>确认密码：</label></td>
+                <td>
+                    <input type="password" name="confirm_password" required>
+                    <span style="color: gray; font-size: 14px;">（必须和密码一致）</span>
+                     {% if form.confirm_password.errors %}
+                        <div>{{ form.confirm_password.errors.0 }}</div>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit">注册</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <p>已有账号？<a href="{% url 'login' %}">立即登录</a></p>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>登录</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td style="width: 80px;"><label>用户名：</label></td>
+                <td><input type="text" name="username" required></td>
+                 {% if form.username.errors %}
+            <div>
+                {{ form.username.errors.0 }}
+            </div>
+        {% endif %}
+            </tr>
+            <tr>
+                <td><label>密码：</label></td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+
+                <td>
+                    <button type="submit">登录</button>
+                    <a href="{% url 'forgot_password' %}" style="margin-left: 20px;">忘记密码？</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+    <p>没有账号？<a href="{% url 'register' %}">立即注册</a></p>
+{% endblock %}
